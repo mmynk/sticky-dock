@@ -80,9 +80,14 @@ final class NoteStore: ObservableObject {
     }
 
     private func load() {
-        guard let data = try? Data(contentsOf: fileURL),
-              let decoded = try? JSONDecoder().decode([Note].self, from: data)
-        else { return }
-        notes = decoded
+        guard let data = try? Data(contentsOf: fileURL) else { return }
+        if let decoded = try? JSONDecoder().decode([Note].self, from: data) {
+            notes = decoded
+            return
+        }
+        let backupURL = fileURL.deletingLastPathComponent()
+            .appendingPathComponent("notes.corrupt-\(Int(Date().timeIntervalSince1970)).json")
+        try? FileManager.default.moveItem(at: fileURL, to: backupURL)
+        print("StickyDock: notes.json failed to decode; backed up to \(backupURL.lastPathComponent)")
     }
 }

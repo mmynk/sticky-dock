@@ -33,10 +33,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.image = NSImage(systemSymbolName: "note.text", accessibilityDescription: "StickyDock")
 
         let menu = NSMenu()
+        menu.addItem(NSMenuItem(title: "Archived Notes…", action: #selector(showArchive), keyEquivalent: ""))
+        menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit StickyDock", action: #selector(quit), keyEquivalent: "q"))
         item.menu = menu
 
         statusItem = item
+    }
+
+    @objc private func showArchive() {
+        ArchiveWindowController.shared.showAndFocus()
     }
 
     @objc private func quit() {

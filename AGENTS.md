@@ -56,6 +56,6 @@ holdmynotes.app for reference, not required for this project):
 - Encrypted storage (original uses SQLite + AES-GCM + Keychain; we currently use plain JSON)
 - iCloud sync
 - License/payment (not applicable — this isn't a commercial product)
-- Archive/All-Notes browsing window, search
+- All-Notes browsing window, search (an Archived Notes window with restore/delete now exists)
 - Preview-card hover state between the collapsed tab and the full editor (current build
   jumps straight from tab to editor)
