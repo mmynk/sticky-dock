@@ -14,7 +14,7 @@ implementation, not a pixel clone — improvise/improve rather than replicate.
 - Regenerate the Xcode project after editing `project.yml` or adding/removing source files:
   `xcodegen generate`
 - Build from the command line:
-  `xcodebuild -project StickyDock.xcodeproj -scheme StickyDock -configuration Debug build`
+  `xcodebuild -project StickyDock.xcodeproj -scheme StickyDock -configuration Debug -destination 'generic/platform=macOS' build`
 - Open in Xcode: `open StickyDock.xcodeproj`
 - Run the built app: launch the `.app` under the DerivedData path printed by xcodebuild,
   or Cmd+R in Xcode.
