@@ -19,6 +19,9 @@ a pixel clone — improvise/improve rather than replicate.
 - Open in Xcode: `open StickyDock.xcodeproj`
 - Run the built app: launch the `.app` under the DerivedData path printed by xcodebuild,
   or Cmd+R in Xcode.
+- Quit and relaunch for testing: the app sets `LSUIElement`, so it has no Dock icon, no
+  menu bar, and no Cmd+Q — quit by killing the process, then reopen the built `.app`:
+  `pkill -x StickyDock && open <path-to-DerivedData>/Build/Products/Debug/StickyDock.app`
 
 No test target exists yet.
 
