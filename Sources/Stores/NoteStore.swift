@@ -32,8 +32,9 @@ final class NoteStore: ObservableObject {
     }
 
     @discardableResult
-    func createNote(color: NoteColor = .yellow) -> Note {
-        let note = Note(color: color, sortOrder: (notes.map(\.sortOrder).max() ?? 0) + 1)
+    func createNote(color: NoteColor? = nil) -> Note {
+        let resolvedColor = color ?? NoteColor.allCases[notes.count % NoteColor.allCases.count]
+        let note = Note(color: resolvedColor, sortOrder: (notes.map(\.sortOrder).max() ?? 0) + 1)
         notes.append(note)
         scheduleSave()
         return note
