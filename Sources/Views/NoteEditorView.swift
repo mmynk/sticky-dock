@@ -9,6 +9,7 @@ struct NoteEditorView: View {
     @State private var bodyText: String = ""
     @State private var color: NoteColor = .yellow
     @State private var savedLabel: String = "Saved · now"
+    @FocusState private var isBodyFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,11 +19,13 @@ struct NoteEditorView: View {
                 .font(.custom("Bradley Hand", size: 18))
                 .scrollContentBackground(.hidden)
                 .padding(12)
+                .focused($isBodyFocused)
                 .onChange(of: bodyText) { _, _ in scheduleSave() }
             Divider()
             footer
         }
         .background(color.swatch)
+        .environment(\.colorScheme, .light)
         .onAppear(perform: load)
     }
 
@@ -32,6 +35,7 @@ struct NoteEditorView: View {
                 .textFieldStyle(.plain)
                 .font(.system(size: 16, weight: .semibold))
                 .onChange(of: title) { _, _ in scheduleSave() }
+                .onSubmit { isBodyFocused = true }
             Spacer()
             Text(savedLabel)
                 .font(.caption)
