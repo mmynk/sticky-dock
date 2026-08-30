@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9EE"/>
+      <stop offset="1" stop-color="#F4E8D2"/>
+    </linearGradient>
+
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFE3FC"/>
+      <stop offset="1" stop-color="#9BCFF6"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE49A"/>
+      <stop offset="1" stop-color="#FBD26E"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB2A3"/>
+      <stop offset="1" stop-color="#F7967F"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#7A5A2E" flood-opacity="0.28"/>
+    </filter>
+    <filter id="softShadowSmall" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#7A5A2E" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle background -->
+  <rect x="0" y="0" width="1024" height="1024" rx="228" ry="228" fill="url(#bg)"/>
+
+  <!-- Back note: sky -->
+  <g transform="rotate(-16 430 478)" filter="url(#softShadowSmall)">
+    <rect x="190" y="238" width="480" height="480" rx="62" fill="url(#sky)"/>
+  </g>
+
+  <!-- Middle note: yellow -->
+  <g transform="rotate(4 512 500)" filter="url(#softShadow)">
+    <rect x="272" y="260" width="480" height="480" rx="62" fill="url(#yellow)"/>
+  </g>
+
+  <!-- Front note: coral, with folded corner -->
+  <g transform="rotate(19 612 566)" filter="url(#softShadow)">
+    <rect x="372" y="326" width="480" height="480" rx="62" fill="url(#coral)"/>
+    <path d="M 772 326 L 852 326 L 852 406 Z" fill="#E2806A"/>
+    <path d="M 772 326 L 852 406" stroke="#C96650" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
