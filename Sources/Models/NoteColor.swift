@@ -9,11 +9,11 @@ enum NoteColor: String, Codable, CaseIterable {
 
     var swatch: Color {
         switch self {
-        case .yellow: Color(red: 0.98, green: 0.82, blue: 0.36)
-        case .coral: Color(red: 0.98, green: 0.5, blue: 0.42)
-        case .mint: Color(red: 0.64, green: 0.89, blue: 0.75)
-        case .sky: Color(red: 0.6, green: 0.8, blue: 0.98)
-        case .lavender: Color(red: 0.78, green: 0.73, blue: 0.96)
+        case .yellow: Color(red: 0.99, green: 0.86, blue: 0.48)
+        case .coral: Color(red: 0.98, green: 0.64, blue: 0.58)
+        case .mint: Color(red: 0.72, green: 0.91, blue: 0.8)
+        case .sky: Color(red: 0.68, green: 0.85, blue: 0.98)
+        case .lavender: Color(red: 0.83, green: 0.79, blue: 0.965)
         }
     }
 }

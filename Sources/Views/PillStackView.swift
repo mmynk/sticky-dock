@@ -19,7 +19,9 @@ struct PillStackView: View {
             if overflowCount > 0 {
                 OverflowTabView(count: overflowCount)
             }
-            NewNoteButton { _ = noteStore.createNote() }
+            if isHovering || noteStore.activeNotes.isEmpty {
+                NewNoteButton { _ = noteStore.createNote() }
+            }
             Spacer()
         }
         .padding(.trailing, 8)
