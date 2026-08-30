@@ -6,9 +6,8 @@ This file provides guidance to AI coding agents when working with code in this r
 
 StickyDock is a native macOS sticky-notes app: notes dock as thin colored tabs on the
 trailing edge of the screen, fan out into labeled tabs on hover, and open into floating
-note-editor panels on click. It's inspired by holdmynotes.app (see `reference/frames/`
-for screenshots extracted from a demo recording) but is an original implementation, not
-a pixel clone — improvise/improve rather than replicate.
+note-editor panels on click. It's inspired by holdmynotes.app but is an original
+implementation, not a pixel clone — improvise/improve rather than replicate.
 
 ## Commands
 
@@ -60,6 +59,3 @@ holdmynotes.app for reference, not required for this project):
 - Archive/All-Notes browsing window, search
 - Preview-card hover state between the collapsed tab and the full editor (current build
   jumps straight from tab to editor)
-
-`reference/frames/` holds PNG frames extracted from a screen recording of the original
-app for visual/interaction inspiration only.
