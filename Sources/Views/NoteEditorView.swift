@@ -1,4 +1,5 @@
 import SwiftUI
+import HighlightedTextEditor
 
 struct NoteEditorView: View {
     let noteID: UUID
@@ -9,18 +10,62 @@ struct NoteEditorView: View {
     @State private var bodyText: String = ""
     @State private var color: NoteColor = .yellow
     @State private var savedLabel: String = "Saved · now"
-    @FocusState private var isBodyFocused: Bool
+    @State private var isBodyFocused: Bool = false
+    @State private var bodyTextViewHolder = BodyTextViewHolder()
+
+    private var bodyFont: NSFont { NSFont(name: "Bradley Hand", size: 18) ?? NSFont.systemFont(ofSize: 18) }
 
     var body: some View {
         VStack(spacing: 0) {
             header
             Divider()
-            TextEditor(text: $bodyText)
-                .font(.custom("Bradley Hand", size: 18))
-                .scrollContentBackground(.hidden)
+            HighlightedTextEditor(text: $bodyText, highlightRules: MarkdownStyler.rules(baseFont: bodyFont))
+                .introspect { editor in
+                    editor.textView.drawsBackground = false
+                    editor.scrollView?.drawsBackground = false
+                    editor.textView.appearance = NSAppearance(named: .aqua)
+                    editor.textView.textContainerInset = .zero
+                    editor.textView.isAutomaticQuoteSubstitutionEnabled = false
+                    editor.textView.isAutomaticDashSubstitutionEnabled = false
+                    editor.textView.isAutomaticTextReplacementEnabled = false
+                    bodyTextViewHolder.textView = editor.textView
+                }
+                .onEditingChanged { isBodyFocused = true }
+                .onCommit { isBodyFocused = false }
                 .padding(12)
-                .focused($isBodyFocused)
-                .onChange(of: bodyText) { _, _ in scheduleSave() }
+                .onChange(of: bodyText) { oldValue, newValue in
+                    let action = MarkdownListContinuation.handleReturn(old: oldValue, new: newValue)
+                    let bodyTextView = bodyTextViewHolder.textView
+                    if let action, let bodyTextView {
+                        // Apply as a real edit through the text view, the same way a
+                        // keystroke would: AppKit advances the cursor to the right
+                        // place on its own, so there's no selection to restore after.
+                        // Deferred because this onChange is itself still running inside
+                        // the call stack of the original insertText (from the native
+                        // Enter keypress) — calling insertText again reentrantly, before
+                        // that first edit finishes, is silently dropped by AppKit.
+                        DispatchQueue.main.async {
+                            switch action {
+                            case .insert(let text):
+                                bodyTextView.insertText(text, replacementRange: bodyTextView.selectedRange())
+                            case .exitList(let range):
+                                bodyTextView.insertText("", replacementRange: range)
+                            }
+                        }
+                        scheduleSave()
+                        return
+                    }
+
+                    let converted = MarkdownStyler.convertBulletMarkers(in: newValue)
+                    if converted != bodyText {
+                        bodyText = converted
+                    }
+                    scheduleSave()
+                }
+                .onChange(of: isBodyFocused) { _, focused in
+                    guard focused, let bodyTextView = bodyTextViewHolder.textView else { return }
+                    bodyTextView.window?.makeFirstResponder(bodyTextView)
+                }
             Divider()
             footer
         }

@@ -6,6 +6,10 @@ options:
 configs:
   Debug: debug
   Release: release
+packages:
+  HighlightedTextEditor:
+    url: https://github.com/kyle-n/HighlightedTextEditor
+    from: 2.1.2
 targets:
   StickyDock:
     type: application
@@ -13,6 +17,8 @@ targets:
     sources:
       - path: Sources
       - path: Resources/Assets.xcassets
+    dependencies:
+      - package: HighlightedTextEditor
     settings:
       base:
         PRODUCT_NAME: "$(TARGET_NAME)"
