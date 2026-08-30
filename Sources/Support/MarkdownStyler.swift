@@ -14,8 +14,7 @@ enum MarkdownStyler {
     private static let headingRegex = try! NSRegularExpression(pattern: "^(#{1,3})[ \\t]+.*$", options: [.anchorsMatchLines])
     private static let listMarkerRegex = try! NSRegularExpression(pattern: "^[ \\t]*([-*•]|\\d+\\.)[ \\t]+", options: [.anchorsMatchLines])
     private static let quoteRegex = try! NSRegularExpression(pattern: "^>[ \\t]?.*$", options: [.anchorsMatchLines])
-    // Excludes "- [ ] task" / "- [x] task" so checklist lines aren't also converted to plain bullets.
-    private static let bulletMarkerRegex = try! NSRegularExpression(pattern: "^([ \\t]*)[-*]([ \\t]+)(?!\\[[ xX]\\])", options: [.anchorsMatchLines])
+    private static let bulletMarkerRegex = try! NSRegularExpression(pattern: "^([ \\t]*)[-*]([ \\t]+)", options: [.anchorsMatchLines])
     private static let strikethroughRegex = try! NSRegularExpression(pattern: "~~([^~\\n]+)~~")
     static let checklistBoxRegex = try! NSRegularExpression(pattern: "^[ \\t]*-[ \\t](\\[[ xX]\\])[ \\t]+", options: [.anchorsMatchLines])
     private static let checklistPrefixRegex = try! NSRegularExpression(pattern: "^[ \\t]*-[ \\t]\\[[ xX]\\][ \\t]*", options: [.anchorsMatchLines])
@@ -73,6 +72,14 @@ enum MarkdownStyler {
     /// Converts a leading `-` or `*` list marker (followed by whitespace) into a
     /// real bullet glyph as the user types. Same character count in and out, so the
     /// caller's existing cursor/selection offsets stay valid.
+    ///
+    /// Deliberately holds off converting while the marker might still become a
+    /// checklist ("- [ ] task"): typing "- " already satisfies the bullet pattern
+    /// before "[ ] " exists, so converting immediately would turn every checklist
+    /// attempt into a bullet before its "[" was ever typed. Waiting for a character
+    /// other than "[" to follow (or leaving it alone entirely while nothing follows
+    /// yet) means a plain bullet's glyph appears one keystroke later — once its first
+    /// content character is typed — instead of right after the marker's space.
     static func convertBulletMarkers(in text: String) -> String {
         let ns = text as NSString
         let fullRange = NSRange(location: 0, length: ns.length)
@@ -81,6 +88,9 @@ enum MarkdownStyler {
         var result = text
         let matches = bulletMarkerRegex.matches(in: text, range: fullRange)
         for match in matches.reversed() {
+            let matchEnd = match.range.location + match.range.length
+            guard matchEnd < ns.length, ns.substring(with: NSRange(location: matchEnd, length: 1)) != "[" else { continue }
+
             let leadingWhitespace = match.range(at: 1)
             let markerRange = NSRange(location: leadingWhitespace.location + leadingWhitespace.length, length: 1)
             guard let swiftRange = Range(markerRange, in: result) else { continue }
