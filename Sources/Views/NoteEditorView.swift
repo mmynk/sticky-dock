@@ -61,27 +61,27 @@ struct NoteEditorView: View {
                     }
             }
             Spacer()
-            Button("Delete", role: .destructive) { delete() }
-                .buttonStyle(.plain)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(Color.red.opacity(0.85), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-            Button("Mark complete") { archive() }
-                .buttonStyle(.plain)
-                .font(.caption.weight(.semibold))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(.black.opacity(0.15)))
-            Button("Close") { onClose() }
-                .buttonStyle(.plain)
-                .font(.caption.weight(.semibold))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(.white.opacity(0.6), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(.black.opacity(0.15)))
+            Button(action: archive) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .frame(width: 26, height: 26)
+                    .background(.white.opacity(0.6), in: Circle())
+                    .overlay(Circle().stroke(.black.opacity(0.15)))
+            }
+            .buttonStyle(.plain)
+            .help("Mark complete")
+            .accessibilityLabel("Mark complete")
+            Button(role: .destructive, action: delete) {
+                Image(systemName: "trash")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 26, height: 26)
+                    .background(Color.red.opacity(0.85), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .help("Delete")
+            .accessibilityLabel("Delete")
         }
         .padding(12)
     }
